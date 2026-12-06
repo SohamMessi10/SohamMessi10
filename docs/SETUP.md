@@ -1,23 +1,29 @@
-# Profile maintenance
+# Proof of Work dossier
 
-The profile is self-contained: static proof cards, readable Markdown, and paired daily-generated contribution cards. SVG images use inline CSS cursor, status and chart animations and a reduced-motion override. No JavaScript or remote assets are required. GitHub may cache images or suppress some animation depending on the client.
+The README is deliberately dark-only and static. The web dossier uses a locally packaged, pinned Three.js dependency. It is built into `_site/` with no runtime CDN or external fonts. The published site serves `data/contributions.json` relative to its root.
 
-## First live refresh (review branch and production)
-
-1. In GitHub profile settings, enable private contribution visibility if desired. Only counts are intended for publication.
-2. Create a personal access token (classic) with the minimal `read:user` scope. GitHub documents this scope for contributions including private/internal repositories: https://docs.github.com/en/graphql/reference/users#contributionscollection. Token visibility, account settings and organization policies can affect the totals. Do not grant broad repository permissions just to populate a profile.
-3. Save it as the repository Actions secret `PROFILE_TOKEN` under Settings → Secrets and variables → Actions. Do not commit the token or send it in chat.
-4. A trusted push to the proof-of-work-readme branch also refreshes its own card for review, without changing main. After the branch is merged, manually run **Refresh profile cards** from Actions on main, then review the totals against the GitHub profile. Scheduled runs refresh once daily.
-5. If no token is set, the refresh fails without replacing the previous card. No fake numbers are used.
-
-The API query asks only for dates and contribution counts, with no repository details. The daily graph displays combined public and available private counts; it does not separate or add a private count twice. The query uses UTC dates. The current streak treats an empty current day as incomplete. No raw private repository data or API payload is written. The refresh job only commits the two generated activity SVGs and runs on main after a scheduled or manual trigger, or on the dedicated review branch after a trusted push or manual dispatch. It never uses the secret on pull_request events.
-
-## Local review
+## Review locally
 
 ```sh
-node scripts/render_static.mjs
-python3 -m unittest discover -s tests -v
-python3 scripts/render_activity.py --sample
+npm install
+npm run build
+python3 -m http.server 8000 --directory _site
 ```
 
-Open docs/sample/contributions-3d-dark.svg or its light counterpart to see a labeled demonstration (never used in README). Edit scripts/render_static.mjs and README together, then regenerate static cards when updating project measurements; benchmark claims should keep their sources and limitations. The README uses native picture sources with a v=2 cache key; increment it when revising styling. GitHub client rendering and cache behavior may vary. The static proof cards report the documented figures verified on December 6, 2026; they are not automatically rerun.
+Open http://localhost:8000. The review-branch Actions run uploads a dossier-preview artifact containing the built site and browser screenshots; extract it and serve the _site folder over localhost. To run the checks:
+
+```sh
+python3 -m unittest discover -s tests -v
+npx playwright install chromium
+npm test
+```
+
+The JSON is seeded from the previous verified GitHub-generated contribution SVG, with its oldest day dropped to create a 52-week grid. The workflow refreshes it with the already-configured PROFILE_TOKEN. Only a date and combined count per day are exported. No private repo names, source code, token, or raw API payload are published. Private counts are subject to account settings and token visibility. If data is unavailable, the browser labels its synthetic fallback clearly; the workflow never commits that fallback.
+
+## Publish after review
+
+In Settings → Pages, set Source to GitHub Actions. The project site URL is expected to be https://sohammessi10.github.io/SohamMessi10/. Once the review branch is approved and merged into main, the workflow builds and deploys the site and refreshes it daily at 08:23 UTC. Branch pushes only refresh their own data and produce review artifacts. No deploy runs from the review branch. If Pages is not enabled, enable it before merging.
+
+## Maintenance
+
+Edit docs/index.html, docs/style.css and docs/app.js for the dossier. The camera and contribution visualization live in docs/skyline.js. Use node scripts/render_static.mjs for the header and KPI cards and python3 scripts/render_activity.py --snapshot to re-render the contribution SVG from the committed JSON. Never publish sample contributions as real. The browser sandboxes are educational simulations; the original benchmark evidence is linked separately. The 32-client Inference Bench range is not reported in the source README, so it is shown as unavailable rather than interpolated.
