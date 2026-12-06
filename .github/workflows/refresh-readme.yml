@@ -17,13 +17,13 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/render_activity.py --sample --output /tmp/sample-skyline.svg
   refresh:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: (github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) || (github.ref == 'refs/heads/proof-of-work-readme' && github.event_name == 'push' && github.actor != 'github-actions[bot]')
     needs: validate
     runs-on: ubuntu-latest
     permissions:
       contents: write
     concurrency:
-      group: profile-refresh-main
+      group: profile-refresh-${{ github.ref_name }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -38,4 +38,4 @@ jobs:
           git add cards/contributions-3d.svg
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh aggregate contribution skyline"
-          git push origin HEAD:main
+          git push origin "HEAD:${GITHUB_REF_NAME}"
