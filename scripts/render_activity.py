@@ -10,7 +10,58 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "cards/contributions-3d.svg"
+TARGET_DIR = ROOT / "cards"
+THEMES = {
+  "dark": {
+    "#211813": "#11161D",
+    "#110f0e": "#0D1117",
+    "#574033": "#242C37",
+    "#493326": "#242C37",
+    "#e2a47c": "#8B949E",
+    "#f3ddc6": "#F0F6FC",
+    "#c8b3a0": "#8B949E",
+    "#35271f": "#202832",
+    "#251d18": "#151B23",
+    "#4c392b": "#303B48",
+    "#68412e": "#634C22",
+    "#452b20": "#403415",
+    "#946044": "#846424",
+    "#9d5636": "#927023",
+    "#653821": "#614C19",
+    "#c78558": "#B38A35",
+    "#d07c51": "#B48929",
+    "#8b4d30": "#805E1B",
+    "#eaa779": "#D29922",
+    "#edac80": "#D29922",
+    "#a76440": "#98711C",
+    "#ffdbb7": "#F1CA72"
+  },
+  "light": {
+    "#211813": "#F6F8FA",
+    "#110f0e": "#FFFFFF",
+    "#574033": "#D0D7DE",
+    "#493326": "#D0D7DE",
+    "#e2a47c": "#59636E",
+    "#f3ddc6": "#1F2328",
+    "#c8b3a0": "#59636E",
+    "#35271f": "#EAEFF3",
+    "#251d18": "#D0D7DE",
+    "#4c392b": "#F6F8FA",
+    "#68412e": "#E2C98F",
+    "#452b20": "#B99D5A",
+    "#946044": "#EBD8AC",
+    "#9d5636": "#C9A255",
+    "#653821": "#92712B",
+    "#c78558": "#E3BD6C",
+    "#d07c51": "#A97A23",
+    "#8b4d30": "#785816",
+    "#eaa779": "#C99A3E",
+    "#edac80": "#805600",
+    "#a76440": "#674409",
+    "#ffdbb7": "#D29922"
+  }
+}
+MONO = "SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 USER = "SohamMessi10"
 QUERY = """query($login:String!, $from:DateTime!, $to:DateTime!) {
   user(login:$login) { contributionsCollection(from:$from,to:$to) {
@@ -62,7 +113,7 @@ def metrics(days):
     month = sum(c for d,c in days if (d.year,d.month)==(last.year,last.month))
     return total, active, longest, current, month
 
-def render(days, *, sample=False):
+def render(days, *, sample=False, theme='dark'):
     if len(days) != 365 or any(type(c) is not int or c < 0 for _,c in days):
         raise ValueError("Expected 365 nonnegative integer contribution counts")
     if any(b[0]-a[0] != dt.timedelta(days=1) for a,b in zip(days,days[1:])):
@@ -112,28 +163,39 @@ def render(days, *, sample=False):
         parts.append(f'<rect x="{750+i*15}" y="316" width="11" height="11" fill="{top}"/>')
     parts += [txt(830,326,"MORE",10),"</svg>"]
     result="\n".join(parts)+"\n"
+    for before, after in THEMES[theme].items():
+        result = result.replace(before, after)
+    result = result.replace('font-family="Georgia"', f'font-family="{MONO}"')
+    result = result.replace('font-family="monospace"', f'font-family="{MONO}"')
+    result = result.replace('aria-labelledby="title desc"', f'aria-labelledby="activity-{theme}-title activity-{theme}-desc"')
+    for name in ("title", "desc", "bg"):
+        result = result.replace(f'id="{name}"', f'id="activity-{theme}-{name}"')
+    result = result.replace('url(#bg)', f'url(#activity-{theme}-bg)')
     ET.fromstring(result)
     return result
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--sample", action="store_true", help="Write labeled demo to a separate file")
-    parser.add_argument("--output", type=Path)
-    args=parser.parse_args()
-    today=dt.datetime.now(dt.timezone.utc).date()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sample", action="store_true", help="Write labeled examples outside cards/")
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    today = dt.datetime.now(dt.timezone.utc).date()
     if args.sample:
-        output=args.output or ROOT/"docs/sample-skyline.svg"
-        if output.resolve()==TARGET.resolve():
-            parser.error("Sample data must not overwrite the live contribution card")
-        days=[(today-dt.timedelta(days=364-i), (i*17%31 if i%5 else 0)) for i in range(365)]
+        directory = args.output_dir or ROOT / "docs" / "sample"
+        if directory.resolve().is_relative_to(TARGET_DIR.resolve()):
+            parser.error("Sample data must not be published in cards/")
+        days = [(today-dt.timedelta(days=364-i), (i*17%31 if i%5 else 0)) for i in range(365)]
     else:
-        output=args.output or TARGET
-        days=fetch(today)
-    result=render(days,sample=args.sample)
-    output.parent.mkdir(parents=True,exist_ok=True)
-    temporary=output.with_suffix(".tmp")
-    temporary.write_text(result,encoding="utf-8")
-    temporary.replace(output)
+        directory = args.output_dir or TARGET_DIR
+        days = fetch(today)
+    # Render and parse both variants before touching either existing file.
+    rendered = {theme: render(days, sample=args.sample, theme=theme) for theme in THEMES}
+    directory.mkdir(parents=True, exist_ok=True)
+    for theme, svg in rendered.items():
+        output = directory / f"contributions-3d-{theme}.svg"
+        temporary = output.with_suffix(".tmp")
+        temporary.write_text(svg, encoding="utf-8")
+        temporary.replace(output)
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

@@ -14,10 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node scripts/render_static.mjs
+      - run: git diff --exit-code -- cards
       - run: python3 -m unittest discover -s tests -v
-      - run: python3 scripts/render_activity.py --sample --output /tmp/sample-skyline.svg
+      - run: python3 scripts/render_activity.py --sample --output-dir /tmp/sample-skyline
   refresh:
-    if: (github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) || (github.ref == 'refs/heads/proof-of-work-readme' && github.event_name == 'push' && github.actor != 'github-actions[bot]')
+    if: (github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) || (github.ref == 'refs/heads/proof-of-work-readme' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.actor != 'github-actions[bot]')
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -31,11 +33,12 @@ jobs:
         env:
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
         run: python3 scripts/render_activity.py
-      - name: Commit only the generated SVG
+      - run: python3 -m unittest discover -s tests -v
+      - name: Commit only the generated SVG pair
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cards/contributions-3d.svg
+          git add cards/contributions-3d-dark.svg cards/contributions-3d-light.svg
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh aggregate contribution skyline"
           git push origin "HEAD:${GITHUB_REF_NAME}"
