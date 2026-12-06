@@ -1,0 +1,22 @@
+# Profile maintenance
+
+The profile is self-contained: static proof cards, readable Markdown, and one daily-generated contribution card. SVG images use inline CSS opacity animations and a reduced-motion override. No JavaScript or remote assets are required. GitHub may cache images or suppress some animation depending on the client.
+
+## First live refresh (after approval and merge)
+
+1. In GitHub profile settings, enable private contribution visibility if desired. Only counts are intended for publication.
+2. Create a personal access token (classic) with the minimal `read:user` scope. GitHub documents this scope for contributions including private/internal repositories: https://docs.github.com/en/graphql/reference/users#contributionscollection. Token visibility, account settings and organization policies can affect the totals. Do not grant broad repository permissions just to populate a profile.
+3. Save it as the repository Actions secret `PROFILE_TOKEN` under Settings → Secrets and variables → Actions. Do not commit the token or send it in chat.
+4. After the branch is merged, manually run **Refresh profile cards** from Actions on main, then review the totals against the GitHub profile. Scheduled runs refresh once daily.
+5. If no token is set, the refresh fails without replacing the previous card. No fake numbers are used.
+
+The API query asks only for dates and contribution counts, with no repository details. The daily graph displays combined public and available private counts; it does not separate or add a private count twice. The query uses UTC dates. The current streak treats an empty current day as incomplete. No raw private repository data or API payload is written. The refresh job only commits the generated SVG and only runs on main after a scheduled or manual trigger.
+
+## Local review
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/render_activity.py --sample
+```
+
+Open docs/sample-skyline.svg to see a labeled demonstration of geometry (never used in README). Edit static cards and README together when updating project measurements; benchmark claims should keep their sources and limitations. The static proof cards report the documented figures verified on December 6, 2026; they are not automatically rerun.
