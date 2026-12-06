@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="345" viewBox="0 0 900 345" role="img" aria-labelledby="activity-light-title activity-light-desc">
 <title id="activity-light-title">Isometric contribution skyline</title>
-<desc id="activity-light-desc">GITHUB ACTIVITY / TRAILING 365 DAYS. 920 contributions, 33 active days, longest streak 7.</desc>
+<desc id="activity-light-desc">GITHUB ACTIVITY / TRAILING 365 DAYS. 925 contributions, 33 active days, longest streak 7.</desc>
 <defs><linearGradient id="activity-light-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6F8FA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
 <style>.tower{animation:appear .7s ease-out both}@keyframes appear{from{opacity:.2}to{opacity:1}}@media(prefers-reduced-motion:reduce){.tower{animation:none}}</style>
 <rect x="1" y="1" width="898" height="343" rx="13" fill="url(#activity-light-bg)" stroke="#D0D7DE"/>
 <text x="28" y="28" fill="#59636E" font-size="13" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">GITHUB ACTIVITY / TRAILING 365 DAYS</text>
-<text x="28" y="69" fill="#1F2328" font-size="29" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">920</text>
+<text x="28" y="69" fill="#1F2328" font-size="29" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">925</text>
 <text x="28" y="88" fill="#59636E" font-size="10" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CONTRIBUTIONS</text>
 <text x="205" y="69" fill="#1F2328" font-size="29" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">7</text>
 <text x="205" y="88" fill="#59636E" font-size="10" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">LONGEST STREAK</text>
@@ -13,7 +13,7 @@
 <text x="382" y="88" fill="#59636E" font-size="10" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CURRENT STREAK</text>
 <text x="559" y="69" fill="#1F2328" font-size="29" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">33</text>
 <text x="559" y="88" fill="#59636E" font-size="10" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">ACTIVE DAYS</text>
-<text x="736" y="69" fill="#1F2328" font-size="29" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">459</text>
+<text x="736" y="69" fill="#1F2328" font-size="29" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">464</text>
 <text x="736" y="88" fill="#59636E" font-size="10" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">THIS MONTH</text>
 <path d="M28 102H872" stroke="#D0D7DE"/>
 <g class="tower" style="animation-delay:0ms"><title>2025-12-13: 0 contributions</title>
@@ -1472,10 +1472,10 @@
 <path d="M773.60 279.00 v-2.00 h11 v2.00 z" fill="#EAEFF3"/>
 <path d="M784.60 279.00 l6 -5 v-2.00 l-6 5 z" fill="#D0D7DE"/>
 <path d="M773.60 277.00 l6 -5 h11 l-6 5 z" fill="#F6F8FA"/></g>
-<g class="tower" style="animation-delay:624ms"><title>2026-12-06: 51 contributions</title>
-<path d="M788.20 279.00 v-19.00 h11 v19.00 z" fill="#E2C98F"/>
-<path d="M799.20 279.00 l6 -5 v-19.00 l-6 5 z" fill="#B99D5A"/>
-<path d="M788.20 260.00 l6 -5 h11 l-6 5 z" fill="#EBD8AC"/></g>
+<g class="tower" style="animation-delay:624ms"><title>2026-12-06: 56 contributions</title>
+<path d="M788.20 279.00 v-20.67 h11 v20.67 z" fill="#E2C98F"/>
+<path d="M799.20 279.00 l6 -5 v-20.67 l-6 5 z" fill="#B99D5A"/>
+<path d="M788.20 258.33 l6 -5 h11 l-6 5 z" fill="#EBD8AC"/></g>
 <text x="29.0" y="301" fill="#59636E" font-size="10" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">DEC</text>
 <text x="72.8" y="301" fill="#59636E" font-size="10" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">JAN</text>
 <text x="145.8" y="301" fill="#59636E" font-size="10" font-family="SF Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">FEB</text>
