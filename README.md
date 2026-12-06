@@ -1,29 +1,51 @@
-# Soham Chavan
+<div align="center">
 
-**Fintech**
+[![Soham Chavan — Build. Measure. Prove.](cards/hero-dark.svg)](https://sohammessi10.github.io/SohamMessi10/)
 
-- [PathForge](https://github.com/SohamMessi10/PathForge): A multithreaded C++20 Monte Carlo option pricer with pybind11 Python bindings, bit-identical for any thread count.
-- [VolLens](https://github.com/SohamMessi10/volatility-surface-lab): Arbitrage-checked implied-volatility surfaces — a synthetic Heston market, SVI calibration, and an interactive 3D report.
-- [Streaming Risk Monitor](https://github.com/SohamMessi10/streaming-risk-monitor): Rolling risk statistics over an out-of-order, late and duplicated price feed, with z-score alerts scored against ground truth.
-- [Market Microstructure Playground](https://github.com/SohamMessi10/market-microstructure-playground): A limit order book and matching engine built from scratch, with exact price-time priority and a step-through replay page.
-- [FinSight](https://github.com/SohamMessi10/FinSight_FinancialDataAPI-Dashboard): A market-data platform — FastAPI backend, PostgreSQL storage, a scikit-learn anomaly detector and a Streamlit dashboard, containerized with Docker.
+Quantitative systems, reliable software, and applied AI — built for performance, correctness, and reproducible proof.
 
-**Data / ML**
+**[↗ Interactive 3D Dossier](https://sohammessi10.github.io/SohamMessi10/)** · [Portfolio](https://soham-chavan-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/chavansoham/) · [Email](mailto:sohamchavan006@gmail.com)
 
-- [Docket](https://github.com/AnushaAgarwal27/Docket) — *team project, Cal Hacks 13.0 (2 prizes)*: A caseworker for F-1 students that finds money they're owed, proves every rule with the official clause, and follows up until it's fixed.
-- [Evidence Finder](https://github.com/SohamMessi10/evidence-finder): Search a document collection and get ranked passages, each with an exact reference to its source document, section and lines.
-- [Inference Bench](https://github.com/SohamMessi10/inference-bench): A benchmark for model servers that shows its working — throughput, latency percentiles and failures under controlled load.
-- [EvalRAG](https://github.com/SohamMessi10/Production_RAG_System): Retrieval-augmented Q&A over the FastAPI documentation, built around an evaluation harness.
-- [Reproducible Experiment Runner](https://github.com/SohamMessi10/reproducible-experiment-runner) — *in progress*: Runs an experiment from a config file and records what's needed to reproduce and compare it.
+</div>
 
-**Backend & Tools**
+## 01 — Engineering in numbers
 
-- [Reliable Job Runner](https://github.com/SohamMessi10/reliable-job-runner): A background job queue with retries, leases, fencing tokens and crash recovery, on SQLite.
-- [SplitLedger](https://github.com/SohamMessi10/splitledger): A shared-expense tracker for a household — who paid, who it was for, and who owes whom, correct to the cent.
-- [Data Contract Inspector](https://github.com/SohamMessi10/data-contract-inspector): A command-line tool that checks a CSV file against an agreed data contract before it enters an analysis or pipeline.
+![281.3M paths/s, 107× lower RMSE, ~145K events/s, 862 tests, 2 prizes](cards/engineering-metrics-dark.svg)
 
-**Personal**
+## 02 — Proof of work
 
-- [Portfolio](https://soham-chavan-portfolio.vercel.app): personal website.
+| System | Evidence |
+| --- | --- |
+| [PathForge](https://github.com/SohamMessi10/PathForge) | Deterministic Monte Carlo · 281.3M paths/s · 5.57× scaling · 107× lower European-call RMSE · 340 tests · [Benchmarks](https://github.com/SohamMessi10/PathForge/tree/main/benchmarks/results) |
+| [VolLens](https://github.com/SohamMessi10/volatility-surface-lab) | Heston / SVI · 20/20 noisy markets arbitrage-free in quoted range, 3/20 on full extrapolated grid · [Live explorer](https://sohammessi10.github.io/volatility-surface-lab/) |
+| [Streaming Risk Monitor](https://github.com/SohamMessi10/streaming-risk-monitor) | ~145K events/s in memory · 19/20 injected jumps · 183 tests |
+| [Market Microstructure](https://github.com/SohamMessi10/market-microstructure-playground) | Exact price-time priority · 195 tests (14 optional browser tests) · [Benchmarks](https://github.com/SohamMessi10/market-microstructure-playground/blob/main/docs/benchmark.md) |
+| [Inference Bench](https://github.com/SohamMessi10/inference-bench) | +36–105% throughput across six batching runs at 64 clients · 144 tests |
+| [Docket](https://github.com/AnushaAgarwal27/Docket) | Payroll compliance caseworker · Cal Hacks 13.0 · team project, 2 prizes |
+| [Reproducible Experiment Runner](https://github.com/SohamMessi10/reproducible-experiment-runner) | **In progress** · Config-driven execution and provenance |
 
-[website](https://soham-chavan-portfolio.vercel.app) · [linkedin](https://www.linkedin.com/in/chavansoham/) · [email](mailto:sohamchavan006@gmail.com)
+[Explore the sandboxes and benchmark ledger ↗](https://sohammessi10.github.io/SohamMessi10/#work)
+
+<details>
+<summary><strong>03 — More systems</strong></summary>
+
+| Project | Focus |
+| --- | --- |
+| [FinSight](https://github.com/SohamMessi10/FinSight_FinancialDataAPI-Dashboard) | Financial data infrastructure |
+| [EvalRAG](https://github.com/SohamMessi10/Production_RAG_System) | Evaluation-driven retrieval-augmented generation |
+| [Evidence Finder](https://github.com/SohamMessi10/evidence-finder) | Traceable document retrieval |
+| [Reliable Job Runner](https://github.com/SohamMessi10/reliable-job-runner) | Retries, leases, fencing and crash recovery |
+| [SplitLedger](https://github.com/SohamMessi10/splitledger) | Exact shared-expense accounting |
+| [Data Contract Inspector](https://github.com/SohamMessi10/data-contract-inspector) | CSV data contracts and validation |
+
+</details>
+
+## 04 — Activity
+
+[![GitHub contribution skyline](cards/contributions-3d-dark.svg)](https://sohammessi10.github.io/SohamMessi10/#activity)
+
+[Open the live 3D skyline ↗](https://sohammessi10.github.io/SohamMessi10/#activity)
+
+---
+
+*The code is public. The numbers are reproducible. The work continues.*

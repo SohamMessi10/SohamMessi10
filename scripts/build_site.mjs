@@ -1,0 +1,11 @@
+import {cpSync,mkdirSync,rmSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+const root=fileURLToPath(new URL("../",import.meta.url));
+const site=root+"_site/";
+rmSync(site,{recursive:true,force:true});
+mkdirSync(site+"data",{recursive:true});
+mkdirSync(site+"vendor",{recursive:true});
+for(const name of ["index.html","style.css","app.js","skyline.js"])cpSync(root+"docs/"+name,site+name);
+cpSync(root+"data/contributions.json",site+"data/contributions.json");
+for(const name of ["three.module.js","three.core.js"])cpSync(root+"node_modules/three/build/"+name,site+"vendor/"+name);
+cpSync(root+"node_modules/three/LICENSE",site+"vendor/THREE-LICENSE.txt");
